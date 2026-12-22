@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InvictusGo Sipariş</title>
+    <script type="module" crossorigin src="./assets/index-BmNZ-aiL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cm2pkhlA.css">
+  </head>
+  <body>
+    <header class="ust">
+      <h1>InvictusGo Sipariş</h1>
+      <nav class="sekmeler">
+        <button type="button" class="sekme-butonu" data-sekme="musteri">Müşteri</button>
+        <button type="button" class="sekme-butonu" data-sekme="yonetim">Yönetim</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- MÜŞTERİ SEKMESİ -->
+      <section id="musteri" class="sekme-icerik">
+        <form id="filtre-formu" class="filtreler">
+          <select name="kategori" aria-label="Kategori">
+            <option value="">Tüm kategoriler</option>
+            <option value="kahve">Kahve</option>
+            <option value="cay">Çay</option>
+            <option value="tatli">Tatlı</option>
+            <option value="atistirmalik">Atıştırmalık</option>
+          </select>
+          <input name="ara" type="search" placeholder="Ürün ara..." aria-label="Ara" />
+          <input name="enFazlaFiyat" type="number" min="1" placeholder="En fazla ₺" aria-label="En fazla fiyat" />
+          <select name="sirala" aria-label="Sıralama">
+            <option value="">Sıralama yok</option>
+            <option value="fiyat-artan">Fiyat: artan</option>
+            <option value="fiyat-azalan">Fiyat: azalan</option>
+          </select>
+          <label><input type="checkbox" name="vejetaryen" /> Vejetaryen</label>
+          <label><input type="checkbox" name="stokta" /> Sadece stoktakiler</label>
+        </form>
+        <p class="kucuk">İstek: <code id="istek-yolu"></code></p>
+        <p id="kur-bilgisi" class="kucuk"></p>
+
+        <div class="musteri-duzeni">
+          <div id="urun-listesi" class="urun-listesi"></div>
+
+          <aside class="kutu">
+            <h2>Sepet</h2>
+            <ul id="sepet-listesi" class="sepet-listesi"></ul>
+            <p id="sepet-toplam" class="toplam"></p>
+            <form id="siparis-formu" novalidate>
+              <label>Masa no
+                <input name="masaNo" type="number" min="1" max="30" />
+              </label>
+              <button type="submit">Sipariş ver</button>
+            </form>
+            <div id="siparis-mesaji"></div>
+          </aside>
+        </div>
+
+        <section class="kutu">
+          <h2>Sipariş takibi</h2>
+          <form id="takip-formu" class="satir">
+            <input name="id" type="number" min="1" placeholder="Sipariş no" aria-label="Sipariş no" />
+            <button type="submit">Sorgula</button>
+          </form>
+          <div id="takip-sonucu"></div>
+        </section>
+      </section>
+
+      <!-- YÖNETİM SEKMESİ -->
+      <section id="yonetim" class="sekme-icerik" hidden>
+        <div id="istatistik" class="istatistik"></div>
+
+        <div class="yonetim-duzeni">
+          <section class="kutu">
+            <h2 id="form-basligi">Yeni ürün</h2>
+            <form id="urun-formu" class="dikey" novalidate>
+              <input type="hidden" name="id" />
+              <label>Ad <input name="ad" /></label>
+              <label>Kategori
+                <select name="kategori">
+                  <option value="kahve">Kahve</option>
+                  <option value="cay">Çay</option>
+                  <option value="tatli">Tatlı</option>
+                  <option value="atistirmalik">Atıştırmalık</option>
+                </select>
+              </label>
+              <label>Fiyat (₺) <input name="fiyat" type="number" /></label>
+              <label>Açıklama <textarea name="aciklama" rows="3"></textarea></label>
+              <label><input type="checkbox" name="vejetaryen" /> Vejetaryen</label>
+              <label><input type="checkbox" name="stokta" checked /> Stokta</label>
+              <div class="satir">
+                <button type="submit">Kaydet</button>
+                <button type="button" id="form-temizle" class="ikincil">Vazgeç</button>
+              </div>
+              <div id="form-mesaji"></div>
+            </form>
+          </section>
+
+          <section class="kutu">
+            <h2>Ürünler</h2>
+            <div id="yonetim-urunleri"></div>
+          </section>
+        </div>
+
+        <section class="kutu">
+          <h2>Siparişler</h2>
+          <select id="durum-filtresi" aria-label="Durum">
+            <option value="">Tüm durumlar</option>
+            <option value="hazirlaniyor">Hazırlanıyor</option>
+            <option value="hazir">Hazır</option>
+            <option value="teslim-edildi">Teslim edildi</option>
+          </select>
+          <div id="siparis-listesi"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="alt">BPR103 Ödev 2 · Dariya Akhmetkaliyeva · 260053039</footer>
+  </body>
+</html>
